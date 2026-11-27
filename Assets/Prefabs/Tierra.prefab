@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2504419308159157506}
   - component: {fileID: 1771662306471918286}
   - component: {fileID: 1062246959675884539}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tierra
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -1,16 +1,16 @@
-
 using UnityEngine;
 
 public class CamF : MonoBehaviour
 {
     public Transform target;
-    public  float offsetX = 2.5f;
-    public float smoothSpeed = 5f;
+    public float offsetX = 2.5f;
+    public float smoothTime = 0.1f;
+
+    private Vector3 velocidad;
 
     private void LateUpdate()
     {
-        if (target == null)
-            return;
+        if (target == null) return;
 
         Vector3 targetPosition = new Vector3(
             target.position.x + offsetX,
@@ -18,10 +18,7 @@ public class CamF : MonoBehaviour
             transform.position.z
         );
 
-        transform.position = Vector3.Lerp(
-            transform.position,
-            targetPosition,
-            smoothSpeed * Time.deltaTime
-        );
+        transform.position = Vector3.SmoothDamp(
+            transform.position, targetPosition, ref velocidad, smoothTime);
     }
 }

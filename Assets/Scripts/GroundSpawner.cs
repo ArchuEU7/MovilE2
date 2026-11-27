@@ -10,7 +10,7 @@ public class GroundSpawner : MonoBehaviour
 
     [Header("Configuracion")]
     public int initialSegments = 4;
-    public float groundY = -3f;
+    public float groundY = -5.05f;
     public float startX = 0f;
     public float spawnAheadDistance = 25f;
 
