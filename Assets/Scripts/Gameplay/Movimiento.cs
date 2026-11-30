@@ -10,6 +10,7 @@ public class Movimiento : MonoBehaviour
 
     private Rigidbody2D rb;
     private bool enSuelo;
+    private ITapInput entrada;
 
     private void Awake()
     {
@@ -17,11 +18,16 @@ public class Movimiento : MonoBehaviour
         Application.targetFrameRate = 60;
     }
 
+    public void Inicializar(ITapInput entrada)
+    {
+        this.entrada = entrada;
+    }
+
     private void Update()
     {
         enSuelo = Physics2D.OverlapCircle(comprobadorSuelo.position, radioSuelo, capaSuelo);
 
-        if (HaPulsado()) Saltar();
+        if (entrada != null && entrada.HaTocado()) Saltar();
     }
 
     private void FixedUpdate()
@@ -29,18 +35,16 @@ public class Movimiento : MonoBehaviour
         rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
     }
 
-    private bool HaPulsado()
-    {
-#if UNITY_EDITOR
-        return Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space);
-#else
-        return Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began;
-#endif
-    }
-
     private void Saltar()
     {
         if (enSuelo)
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, fuerzaSalto);
+    }
+
+    public void Morir()
+    {
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;   // deja de chocar y de caer
+        enabled = false;        // Update/FixedUpdate dejan de ejecutarse
     }
 }

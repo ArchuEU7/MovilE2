@@ -23,6 +23,7 @@ public class Obstaculos : MonoBehaviour
 
     void HitPlayer(GameObject go)
     {
-        if (go.CompareTag("Player")) Destroy(go);
+        if (go.CompareTag("Player") && GameManager.Instance != null)
+            GameManager.Instance.JugadorGolpeado();
     }
 }
