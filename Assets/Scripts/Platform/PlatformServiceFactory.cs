@@ -1,3 +1,4 @@
+// Elige que version de cada servicio usar segun la plataforma
 public static class PlatformServiceFactory
 {
     public static IHapticService CrearHaptica()
@@ -6,8 +7,6 @@ public static class PlatformServiceFactory
         return new EditorHapticService();
 #elif UNITY_ANDROID
         return new AndroidHapticService();
-#elif UNITY_IOS
-        return new IOSHapticService();
 #else
         return new EditorHapticService();
 #endif

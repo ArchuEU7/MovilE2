@@ -1,5 +1,6 @@
 using UnityEngine;
 
+// Ajusta el panel para que la UI no quede debajo del notch
 [RequireComponent(typeof(RectTransform))]
 public class SafeArea : MonoBehaviour
 {
@@ -9,15 +10,14 @@ public class SafeArea : MonoBehaviour
 
     private void Awake()
     {
-        rect = (RectTransform)transform;
+        rect = GetComponent<RectTransform>();
         Aplicar();
     }
 
     private void Update()
     {
-        // Se recalcula si gira la pantalla o cambia la resolución
-        if (Screen.safeArea != ultimaZona ||
-            Screen.width != ultimaResolucion.x || Screen.height != ultimaResolucion.y)
+        // Por si se gira la pantalla
+        if (Screen.safeArea != ultimaZona || Screen.width != ultimaResolucion.x || Screen.height != ultimaResolucion.y)
             Aplicar();
     }
 
@@ -28,8 +28,10 @@ public class SafeArea : MonoBehaviour
 
         Vector2 min = ultimaZona.position;
         Vector2 max = ultimaZona.position + ultimaZona.size;
-        min.x /= Screen.width; min.y /= Screen.height;
-        max.x /= Screen.width; max.y /= Screen.height;
+        min.x /= Screen.width;
+        min.y /= Screen.height;
+        max.x /= Screen.width;
+        max.y /= Screen.height;
 
         rect.anchorMin = min;
         rect.anchorMax = max;

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+// Para probar en el ordenador: clic o espacio
 public class MouseTapInput : ITapInput
 {
     public bool HaTocado()

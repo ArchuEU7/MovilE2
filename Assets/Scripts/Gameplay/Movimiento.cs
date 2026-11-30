@@ -15,7 +15,6 @@ public class Movimiento : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        Application.targetFrameRate = 60;
     }
 
     public void Inicializar(ITapInput entrada)
@@ -32,6 +31,7 @@ public class Movimiento : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Corre solo hacia la derecha
         rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
     }
 
@@ -44,7 +44,7 @@ public class Movimiento : MonoBehaviour
     public void Morir()
     {
         rb.linearVelocity = Vector2.zero;
-        rb.simulated = false;   // deja de chocar y de caer
-        enabled = false;        // Update/FixedUpdate dejan de ejecutarse
+        rb.simulated = false;
+        enabled = false;
     }
 }

@@ -7,13 +7,14 @@ public class TouchTapInput : ITapInput
     {
         for (int i = 0; i < Input.touchCount; i++)
         {
+            // Si se toca un boton de la UI no cuenta como salto
             if (Input.GetTouch(i).phase == TouchPhase.Began && !SobreUI())
                 return true;
         }
         return false;
     }
 
-    private static bool SobreUI()
+    private bool SobreUI()
     {
         return EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
     }

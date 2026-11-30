@@ -1,7 +1,7 @@
 #if UNITY_ANDROID
 using UnityEngine;
 
-// Android: accedemos al servicio nativo "vibrator" para controlar la duración.
+// En Android usamos el vibrador del sistema para poder elegir la duracion
 public class AndroidHapticService : IHapticService
 {
     private const long DuracionMs = 80;

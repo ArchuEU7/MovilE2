@@ -1,10 +1,11 @@
 using UnityEngine;
 
-// Composition root: el único sitio que decide qué implementaciones concretas se usan.
+// Crea los servicios al arrancar la escena y se los pasa a quien los necesita.
+// Es el unico sitio donde se eligen las clases concretas.
 public class GameBootstrap : MonoBehaviour
 {
-    [SerializeField] private GameManager gameManager;
-    [SerializeField] private Movimiento jugador;
+    public GameManager gameManager;
+    public Movimiento jugador;
 
     private void Awake()
     {

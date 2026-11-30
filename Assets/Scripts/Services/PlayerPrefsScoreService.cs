@@ -14,7 +14,7 @@ public class PlayerPrefsScoreService : IScoreService
         if (puntuacion <= ObtenerRecord()) return false;
 
         PlayerPrefs.SetInt(Clave, puntuacion);
-        PlayerPrefs.Save();   // en móvil, fuerza a escribir ya en disco
+        PlayerPrefs.Save(); // guardar ya por si el movil cierra la app
         return true;
     }
 }

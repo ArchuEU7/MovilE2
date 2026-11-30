@@ -6,24 +6,22 @@ public enum EstadoJuego { Jugando, Pausado, GameOver }
 
 public class GameManager : MonoBehaviour
 {
-    // ---- Singleton ----
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] private Movimiento jugador;
-    [SerializeField] private float puntosPorMetro = 1f;
-    [SerializeField] private float esperaReinicio = 0.5f;
+    public Movimiento jugador;
+    public float puntosPorMetro = 1f;
+    public float esperaReinicio = 0.5f;
 
     public EstadoJuego Estado { get; private set; } = EstadoJuego.Jugando;
     public int Puntuacion { get; private set; }
     public int Record { get; private set; }
     public bool NuevoRecord { get; private set; }
 
-    // ---- Eventos (Observer) ----
+    // La UI se suscribe a estos eventos
     public event Action<int> PuntuacionCambiada;
     public event Action<int> PartidaTerminada;
-    public event Action<bool> PausaCambiada;   // true = pausado, false = reanudado
+    public event Action<bool> PausaCambiada;
 
-    // ---- Dependencias: solo interfaces ----
     private IScoreService servicioPuntuacion;
     private IHapticService haptica;
     private ITapInput entrada;
@@ -33,6 +31,7 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
+        // Solo puede haber un GameManager
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -60,13 +59,14 @@ public class GameManager : MonoBehaviour
         xInicial = jugador.transform.position.x;
 
         if (servicioPuntuacion == null)
-            Debug.LogError("GameManager: falta GameBootstrap en la escena.");
+            Debug.LogError("Falta el GameBootstrap en la escena");
     }
 
     private void Update()
     {
         if (Estado == EstadoJuego.Jugando)
         {
+            // La puntuacion son los metros recorridos
             int nueva = Mathf.FloorToInt((jugador.transform.position.x - xInicial) * puntosPorMetro);
             if (nueva != Puntuacion)
             {
@@ -96,13 +96,14 @@ public class GameManager : MonoBehaviour
 
         PartidaTerminada?.Invoke(Puntuacion);
     }
+
     public void Pausar()
     {
         if (Estado != EstadoJuego.Jugando) return;
 
         Estado = EstadoJuego.Pausado;
-        Time.timeScale = 0f;        // congela física, animaciones y movimiento
-        jugador.enabled = false;    // ignora toques mientras está en pausa
+        Time.timeScale = 0f;
+        jugador.enabled = false; // para que no salte al tocar en pausa
         PausaCambiada?.Invoke(true);
     }
 
@@ -116,13 +117,13 @@ public class GameManager : MonoBehaviour
         PausaCambiada?.Invoke(false);
     }
 
-    // El sistema operativo manda la app a segundo plano (botón inicio, llamada...)
+    // Se llama cuando la app pasa a segundo plano (boton de inicio, llamada...)
     private void OnApplicationPause(bool enPausa)
     {
         if (enPausa) Pausar();
     }
 
-    // La app pierde el foco (persiana de notificaciones, diálogo del sistema...)
+    // Se llama cuando algo se pone encima de la app (notificaciones, etc)
     private void OnApplicationFocus(bool tieneFoco)
     {
         if (!tieneFoco) Pausar();

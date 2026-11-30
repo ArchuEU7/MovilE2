@@ -4,21 +4,21 @@ public class SpawnerObjetos : MonoBehaviour
 {
     public Transform player;
     public GameObject[] obstaclePrefabs;
-    public float distanciaDelante = 15f;  // a cuánto del jugador aparece
-    public float separacionMin = 5f;      // hueco mínimo entre obstáculos
-    public float separacionMax = 10f;     // hueco máximo entre obstáculos
-    public float alturaY = -4f;           // altura del suelo
+    public float distanciaDelante = 15f;  // a cuanta distancia del jugador aparecen
+    public float separacionMin = 5f;
+    public float separacionMax = 10f;
+    public float alturaY = -4f;
 
-    float siguienteX;
+    private float siguienteX;
 
-    void Start()
+    private void Start()
     {
         siguienteX = player.position.x + distanciaDelante;
     }
 
-    void Update()
+    private void Update()
     {
-        if (player == null) return; // el jugador ha muerto
+        if (player == null) return;
 
         while (siguienteX < player.position.x + distanciaDelante)
         {

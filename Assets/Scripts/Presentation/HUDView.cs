@@ -3,12 +3,13 @@ using UnityEngine;
 
 public class HUDView : MonoBehaviour
 {
-    [SerializeField] private TMP_Text textoPuntuacion;
-    [SerializeField] private GameObject panelGameOver;
-    [SerializeField] private TMP_Text textoPuntuacionFinal; 
-    [SerializeField] private TMP_Text textoRecord;   // añádelo junto a los otros campos
-    [SerializeField] private GameObject panelPausa;
-    [SerializeField] private GameObject botonPausa; 
+    public TMP_Text textoPuntuacion;
+    public TMP_Text textoRecord;
+    public GameObject panelGameOver;
+    public TMP_Text textoPuntuacionFinal;
+    public GameObject panelPausa;
+    public GameObject botonPausa;
+    public TMP_Text textoVersion;
 
     private void Start()
     {
@@ -16,17 +17,12 @@ public class HUDView : MonoBehaviour
         panelPausa.SetActive(false);
         MostrarPuntuacion(0);
         MostrarRecord(GameManager.Instance.Record);
+        textoVersion.text = "v" + Application.version + " - Alejandro Archundia";
 
         GameManager.Instance.PuntuacionCambiada += MostrarPuntuacion;
         GameManager.Instance.PartidaTerminada += MostrarGameOver;
         GameManager.Instance.PausaCambiada += MostrarPausa;
     }
-
-    private void MostrarRecord(int record)
-    {
-        textoRecord.text = $"Récord: {record} m";
-    }
-
 
     private void OnDestroy()
     {
@@ -36,22 +32,7 @@ public class HUDView : MonoBehaviour
         GameManager.Instance.PausaCambiada -= MostrarPausa;
     }
 
-    private void MostrarPuntuacion(int puntos)
-    {
-        textoPuntuacion.text = $"{puntos} m";
-    }
-
-    private void MostrarGameOver(int puntosFinales)
-    {
-        textoPuntuacionFinal.text = GameManager.Instance.NuevoRecord
-            ? $"¡Nuevo récord! {puntosFinales} m"
-            : $"Distancia: {puntosFinales} m";
-
-        MostrarRecord(GameManager.Instance.Record);
-        botonPausa.SetActive(false);   // en Game Over no tiene sentido pausar
-        panelGameOver.SetActive(true);
-    }
-    // Llamados desde el OnClick de los botones
+    // Botones
     public void PulsarPausa()
     {
         GameManager.Instance.Pausar();
@@ -62,12 +43,31 @@ public class HUDView : MonoBehaviour
         GameManager.Instance.Reanudar();
     }
 
+    private void MostrarPuntuacion(int puntos)
+    {
+        textoPuntuacion.text = puntos + " m";
+    }
+
+    private void MostrarRecord(int record)
+    {
+        textoRecord.text = "Récord: " + record + " m";
+    }
+
     private void MostrarPausa(bool enPausa)
     {
         panelPausa.SetActive(enPausa);
         botonPausa.SetActive(!enPausa);
     }
 
+    private void MostrarGameOver(int puntosFinales)
+    {
+        if (GameManager.Instance.NuevoRecord)
+            textoPuntuacionFinal.text = "¡Nuevo récord! " + puntosFinales + " m";
+        else
+            textoPuntuacionFinal.text = "Distancia: " + puntosFinales + " m";
 
-
+        MostrarRecord(GameManager.Instance.Record);
+        botonPausa.SetActive(false);
+        panelGameOver.SetActive(true);
+    }
 }

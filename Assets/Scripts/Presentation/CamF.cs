@@ -12,13 +12,8 @@ public class CamF : MonoBehaviour
     {
         if (target == null) return;
 
-        Vector3 targetPosition = new Vector3(
-            target.position.x + offsetX,
-            transform.position.y,
-            transform.position.z
-        );
-
-        transform.position = Vector3.SmoothDamp(
-            transform.position, targetPosition, ref velocidad, smoothTime);
+        // Solo sigue al jugador en horizontal
+        Vector3 destino = new Vector3(target.position.x + offsetX, transform.position.y, transform.position.z);
+        transform.position = Vector3.SmoothDamp(transform.position, destino, ref velocidad, smoothTime);
     }
 }

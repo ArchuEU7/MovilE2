@@ -1,5 +1,5 @@
 public interface IScoreService
 {
     int ObtenerRecord();
-    bool GuardarSiEsRecord(int puntuacion);   // devuelve true si era un récord nuevo
+    bool GuardarSiEsRecord(int puntuacion); // true si ha sido un record nuevo
 }
